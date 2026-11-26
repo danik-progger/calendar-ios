@@ -1,0 +1,13 @@
+included:
+  - Calendar
+  - CalendarModelTests
+  - CalendarTests
+  - CalendarWidget
+  - WidgetSupport
+only_rules:
+  - duplicate_imports
+  - force_cast
+  - force_try
+  - unused_optional_binding
+  - unneeded_break_in_switch
+  - redundant_void_return

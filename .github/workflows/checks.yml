@@ -1,0 +1,29 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    timeout-minutes: 30
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install SwiftLint
+        run: brew install swiftlint
+      - name: Lint
+        run: swiftlint lint --strict --no-cache
+      - name: Type check app and test targets
+        run: >-
+          xcodebuild -quiet -project Calendar.xcodeproj -scheme Calendar
+          -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO
+          build-for-testing

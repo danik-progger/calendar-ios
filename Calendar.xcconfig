@@ -1,0 +1,3 @@
+GOOGLE_WEB_CLIENT_ID = 153961912406-prh532ifqkg649tes40r78ireubadv3r.apps.googleusercontent.com
+GOOGLE_IOS_URL_SCHEME = dev.calendar.mobile.ios.unconfigured
+#include? "Local.xcconfig"
